@@ -25,6 +25,7 @@ const server = http.createServer(async (req, res) => {
         body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 500, system: SYSTEM_PROMPT, messages: clean })
       });
       const data = await r.json();
+      if (!r.ok) { console.log("API error:", r.status, JSON.stringify(data)); }
       const reply = (data && data.content && data.content[0] && data.content[0].text) || "عذراً، حدث خطأ. حاول مرة أخرى.";
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ reply: reply }));
